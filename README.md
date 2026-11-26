@@ -18,29 +18,6 @@
 docker compose up --build
 ```
 
-Docker выстраивает порядок запуска автоматически по `depends_on`:
-
-```
-Шаг 1 — стартуют сразу, параллельно:
-  tasker_postgres, ml_models_postgres, metrics_mongo
-  datasets, agent_history
-
-Шаг 2 — ждут healthcheck своей БД:
-  tasker      (← tasker_postgres)
-  ml_models   (← ml_models_postgres)
-  metrics     (← metrics_mongo)
-
-Шаг 3 — ждёт healthcheck трёх сервисов выше:
-  trainer     (← tasker, ml_models, metrics)
-
-Шаг 4 — ждёт всех предыдущих:
-  agents      (← tasker, ml_models, metrics [healthy]
-                  trainer, datasets, agent_history [started])
-
-Шаг 5 — последним:
-  frontend    (← datasets)
-```
-
 > Healthcheck у tasker, ml_models, metrics — GET `/info/health`. Сервисы без healthcheck ждутся по `service_started`.
 
 ## ✅ Статус разработки
@@ -76,7 +53,7 @@ Docker выстраивает порядок запуска автоматиче
 
 *основной упор делается на самостоятельность агентов
 
-> На данный момент в фокусе — задачи классификации изображений. После реализации окружающей системы (сервисы агентов/метрик/задач) начнётся работа по расширению классов и типов решаемых задач.
+> На данный момент в фокусе - задачи классификации изображений. После реализации окружающей системы (сервисы агентов/метрик/задач) начнётся работа по расширению классов и типов решаемых задач.
 
 ## 🤝 Как помочь
 
